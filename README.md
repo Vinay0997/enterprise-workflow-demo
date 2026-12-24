@@ -2,9 +2,9 @@
 
 A Java/Spring Boot portfolio project with three related modules in one application:
 
-1. **Document intake** — create document records and track status.
-2. **Device telemetry** — submit fictional readings and search them by device.
-3. **Reporting** — summarize document status counts and telemetry counts by device.
+1. **Document intake** - create document records and track status.
+2. **Device telemetry** - submit fictional readings and search them by device.
+3. **Reporting** - summarize document status counts and telemetry counts by device.
 
 This is an independent learning project with fictional data. It is not software from or for any employer or client.
 
