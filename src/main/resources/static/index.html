@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Workflow Dashboard</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+    <div>
+        <p class="eyebrow">Enterprise Workflow</p>
+        <h1>Operations dashboard</h1>
+        <p class="subtitle">Manage document intake, device telemetry, and workflow reporting.</p>
+    </div>
+    <button class="button secondary" id="refreshButton">Refresh data</button>
+</header>
+
+<main class="page-shell">
+    <div id="message" class="message" role="status"></div>
+
+    <section class="stats-grid" aria-label="Workflow summary">
+        <article class="stat-card">
+            <span class="stat-label">Total documents</span>
+            <strong id="totalDocuments">0</strong>
+            <span class="stat-hint">All intake records</span>
+        </article>
+        <article class="stat-card">
+            <span class="stat-label">Processing</span>
+            <strong id="processingDocuments">0</strong>
+            <span class="stat-hint">Currently in progress</span>
+        </article>
+        <article class="stat-card">
+            <span class="stat-label">Telemetry readings</span>
+            <strong id="totalTelemetry">0</strong>
+            <span class="stat-hint">Device measurements</span>
+        </article>
+        <article class="stat-card">
+            <span class="stat-label">Active devices</span>
+            <strong id="activeDevices">0</strong>
+            <span class="stat-hint">Devices reporting data</span>
+        </article>
+    </section>
+
+    <section class="content-grid">
+        <article class="panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">Intake</p>
+                    <h2>Create document</h2>
+                </div>
+            </div>
+            <form id="documentForm" class="form-grid">
+                <label>
+                    File name
+                    <input name="fileName" placeholder="claim-1042.pdf" required maxlength="180">
+                </label>
+                <label>
+                    Document type
+                    <input name="documentType" placeholder="CLAIM" required maxlength="60">
+                </label>
+                <label class="full-width">
+                    Submitted by
+                    <input name="submittedBy" type="email" placeholder="demo@example.com" required maxlength="180">
+                </label>
+                <button class="button primary full-width" type="submit">Create document</button>
+            </form>
+        </article>
+
+        <article class="panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">Telemetry</p>
+                    <h2>Submit reading</h2>
+                </div>
+            </div>
+            <form id="telemetryForm" class="form-grid">
+                <label>
+                    Device ID
+                    <input name="deviceId" value="US-100" required maxlength="100">
+                </label>
+                <label>
+                    Reading type
+                    <input name="readingType" value="probe-temperature" required maxlength="80">
+                </label>
+                <label>
+                    Value
+                    <input name="value" type="number" step="0.01" placeholder="36.7" required>
+                </label>
+                <label>
+                    Unit
+                    <input name="unit" value="C" required maxlength="20">
+                </label>
+                <button class="button primary full-width" type="submit">Submit reading</button>
+            </form>
+        </article>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading panel-heading-wrap">
+            <div>
+                <p class="eyebrow">Workflow queue</p>
+                <h2>Documents</h2>
+            </div>
+            <span id="documentCount" class="badge">0 records</span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>File name</th>
+                    <th>Type</th>
+                    <th>Submitted by</th>
+                    <th>Status</th>
+                    <th>Submitted</th>
+                </tr>
+                </thead>
+                <tbody id="documentsTable"></tbody>
+            </table>
+            <p id="emptyDocuments" class="empty-state">No documents found.</p>
+        </div>
+    </section>
+
+    <section class="content-grid">
+        <article class="panel">
+            <div class="panel-heading panel-heading-wrap">
+                <div>
+                    <p class="eyebrow">Device data</p>
+                    <h2>Telemetry readings</h2>
+                </div>
+                <div class="inline-control">
+                    <label for="deviceFilter">Device</label>
+                    <input id="deviceFilter" value="US-100" placeholder="US-100">
+                    <button class="button secondary" id="loadTelemetryButton">Load</button>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Device</th>
+                        <th>Reading</th>
+                        <th>Value</th>
+                        <th>Recorded</th>
+                    </tr>
+                    </thead>
+                    <tbody id="telemetryTable"></tbody>
+                </table>
+                <p id="emptyTelemetry" class="empty-state">No telemetry readings found for this device.</p>
+            </div>
+        </article>
+
+        <article class="panel report-panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">Reporting</p>
+                    <h2>Status summary</h2>
+                </div>
+            </div>
+            <div id="statusSummary" class="summary-list"></div>
+            <div class="report-total">
+                <span>Total readings</span>
+                <strong id="reportTelemetryTotal">0</strong>
+            </div>
+        </article>
+    </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
